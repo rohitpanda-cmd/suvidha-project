@@ -1,0 +1,134 @@
+.container {
+    min-height: 100vh;
+    background: #F4F6F9;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background: var(--primary);
+    color: white;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 80px;
+}
+
+.backBtn {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    color: white;
+}
+
+.backBtn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+}
+
+.main {
+    flex: 1;
+    padding: 40px;
+    max-width: var(--container-width);
+    width: 100%;
+    margin: 0 auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid var(--border);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary);
+}
+
+.icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+    background: #E3F2FD;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.formContainer {
+    background: white;
+    padding: 40px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.inputGroup {
+    margin-bottom: 24px;
+}
+
+.inputGroup label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-main);
+}
+
+.input:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 103, 202, 0.1);
+}
+
+.billPreview {
+    background: #F1F8E9;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    border: 1px solid #C5E1A5;
+}
+
+.primaryBtn {
+    background: var(--primary);
+    color: white;
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.primaryBtn:active {
+    background: var(--primary-dark);
+}

@@ -1,0 +1,110 @@
+:root {
+  /* Adani Corporate Palette */
+  --primary: #0D67CA;
+  /* Adani Blue */
+  --primary-dark: #004C99;
+  --primary-light: #E3F2FD;
+
+  --secondary: #65C466;
+  /* Success Green */
+  --accent: #F47B20;
+  /* Interaction Orange */
+
+  /* Backgrounds */
+  --background: #FFFFFF;
+  /* Clean White */
+  --surface: #F8F9FA;
+  /* Light Gray */
+  --surface-hover: #E9ECEF;
+
+  /* Text Colors -- High Legibility */
+  --text-main: #333333;
+  /* Dark Gray for headings */
+  --text-body: #666666;
+  /* Medium Gray for body */
+  --text-light: #FFFFFF;
+  /* White for primary buttons */
+
+  /* Borders */
+  --border: #DEE2E6;
+
+  /* Spacing */
+  --container-width: 1200px;
+  --header-height: 80px;
+  --radius-sm: 4px;
+  /* Professional, square-ish */
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Shadows - Subtle & Corporate */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-body);
+  font-family: 'Roboto', 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text-main);
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Utility Classes */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  text-decoration: none;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}

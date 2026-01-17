@@ -1,0 +1,126 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.filterSelect {
+    padding: 10px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    background: white;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.tableCard {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th {
+    background: #F8FAFC;
+    padding: 16px 20px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border);
+}
+
+.table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+}
+
+.idCell {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.typeTag {
+    background: #E0E7FF;
+    color: #4338CA;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.statusBadge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.Pending {
+    background: #FFEBEE;
+    color: #D32F2F;
+}
+
+.InProgress {
+    background: #FFF3E0;
+    color: #EF6C00;
+}
+
+.Resolved {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.actionBtns {
+    display: flex;
+    gap: 8px;
+}
+
+.actionBtns button {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.actionBtns button:hover {
+    background: #F1F5F9;
+    transform: translateY(-2px);
+}
+
+.resolveBtn:hover {
+    color: #2E7D32;
+    border-color: #2E7D32 !important;
+}
+
+.assignBtn:hover {
+    color: var(--primary);
+    border-color: var(--primary) !important;
+}

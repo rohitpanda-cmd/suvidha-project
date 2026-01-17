@@ -1,0 +1,354 @@
+.container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    background: white;
+    overflow: hidden;
+    /* Prevent scrolling */
+}
+
+.leftPanel {
+    width: 40%;
+    /* Slightly narrower */
+    background: var(--primary);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    background-image: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+}
+
+.illustration {
+    font-size: 6rem;
+    /* Smaller illustration */
+    margin-bottom: 20px;
+}
+
+.leftPanel h2 {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.guide {
+    margin-top: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.rightPanel {
+    flex: 1;
+    padding: 20px 40px;
+    /* Reduced padding */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.userToggle {
+    display: flex;
+    gap: 8px;
+    /* Tighter gap for 3 buttons */
+    margin-bottom: 20px;
+    background: #F0F4F8;
+    padding: 4px;
+    border-radius: 50px;
+    width: fit-content;
+}
+
+.toggleBtn {
+    padding: 8px 16px;
+    /* Smaller buttons */
+    border-radius: 50px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.activeToggle {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(13, 103, 202, 0.2);
+}
+
+.header h1 {
+    font-size: 2rem;
+    /* Smaller title */
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.header p {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.form {
+    max-width: 400px;
+    width: 100%;
+    margin: 0;
+}
+
+.label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+
+.inputDisplay {
+    background: #F0F4F8;
+    font-size: 2rem;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    color: #333;
+    border: 2px solid var(--border);
+    min-height: 70px;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.key {
+    height: 52px;
+    /* Even shorter keys */
+    font-size: 1.6rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.1s;
+}
+
+.key:active {
+    background: var(--primary-light);
+    color: white;
+}
+
+.keyAction {
+    height: 52px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    background: #f8f8f8;
+    color: var(--warning);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.keyAction:last-child {
+    color: var(--error);
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.primaryBtn {
+    background: var(--primary);
+    color: white;
+    height: 52px;
+    border-radius: var(--radius-md);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.secondaryBtn {
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    height: 52px;
+    border-radius: var(--radius-md);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.loading {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.backButton {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.selectionArea {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    /* For lang switcher positioning */
+}
+
+.langSwitcher {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.langBtn {
+    padding: 10px 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.langBtn:hover {
+    background: #F1F5F9;
+    border-color: var(--primary);
+}
+
+.langModal {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: 320px;
+}
+
+.langOption {
+    padding: 10px;
+    border: none;
+    background: transparent;
+    text-align: left;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.langOption:hover {
+    background: #F1F5F9;
+}
+
+.activeLang {
+    background: #EBF5FF !important;
+    border: 1px solid var(--primary) !important;
+}
+
+.nativeText {
+    font-weight: 700;
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.engText {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.selectionTitle {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.selectionGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    width: 100%;
+}
+
+.roleCard {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 50px 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.roleCard:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    background: white;
+    box-shadow: var(--shadow-lg);
+}
+
+.roleIcon {
+    font-size: 5rem;
+    margin-bottom: 10px;
+}
+
+.roleCard h3 {
+    font-size: 1.8rem;
+    color: var(--text);
+    margin: 0;
+}
+
+.roleCard p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+/* Glass Variant */
+.adminCard {
+    border-color: #E2E8F0;
+}
+
+.adminCard:hover {
+    border-color: #64748B;
+}
+
+.adminCard .roleIcon {
+    filter: sepia(1) saturate(0) opacity(0.8);
+}

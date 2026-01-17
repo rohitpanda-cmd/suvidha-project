@@ -1,0 +1,280 @@
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.pageHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.pageHeader h1 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.pageHeader p {
+    color: var(--text-muted);
+}
+
+.headerActions {
+    display: flex;
+    gap: 12px;
+}
+
+.refreshBtn,
+.downloadBtn {
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+}
+
+.refreshBtn {
+    background: white;
+    color: var(--text);
+}
+
+.downloadBtn {
+    background: var(--primary);
+    color: white;
+    border: none;
+}
+
+/* Stats Grid */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.statCard {
+    background: white;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid var(--border);
+}
+
+.statIcon {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.statInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.statTitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.statValue {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 4px 0;
+}
+
+.statSub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Charts Row */
+.chartsRow {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+}
+
+.chartCard {
+    background: white;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+
+.chartCard h3 {
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+    color: var(--primary);
+}
+
+/* Bar Chart */
+.barChart {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.barRow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.barLabel {
+    width: 140px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.barTrack {
+    flex: 1;
+    height: 8px;
+    background: #F1F5F9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.barFill {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.barValue {
+    width: 50px;
+    text-align: right;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Health Status Circle */
+.healthStatus {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.healthCircle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(#65C466 0% 98%, #FDD835 98% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.innerCircle {
+    width: 120px;
+    height: 120px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.healthPercent {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #65C466;
+}
+
+.healthLabel {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.healthDetails {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.healthItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* Activity Card */
+.activityCard {
+    background: white;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+
+.activityCard h3 {
+    margin-bottom: 20px;
+}
+
+.activityList {
+    display: flex;
+    flex-direction: column;
+}
+
+.activityItem {
+    display: flex;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+}
+
+.activityItem:last-child {
+    border-bottom: none;
+}
+
+.statusBadge {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.error {
+    background: #E53935;
+}
+
+.warning {
+    background: #FDD835;
+}
+
+.info {
+    background: #0D67CA;
+}
+
+.success {
+    background: #65C466;
+}
+
+.activityMsg {
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+.activityTime {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
