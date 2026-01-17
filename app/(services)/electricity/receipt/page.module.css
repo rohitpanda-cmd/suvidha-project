@@ -1,0 +1,104 @@
+.container {
+    min-height: 100vh;
+    background: #f4f7fa;
+    padding: 40px 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.main {
+    width: 100%;
+    max-width: 600px;
+}
+
+.header {
+    margin-bottom: 40px;
+    text-align: center;
+    position: relative;
+}
+
+.backBtn {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.receiptCard {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--shadow-md);
+}
+
+.receiptCard h2 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 30px;
+}
+
+.receiptContent {
+    background: #f8fafc;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.receiptContent p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+.receiptContent hr {
+    border: none;
+    border-top: 1px dashed #cbd5e1;
+    margin: 15px 0;
+}
+
+.amount {
+    font-size: 1.8rem !important;
+    font-weight: 800 !important;
+    color: var(--primary) !important;
+}
+
+.status {
+    color: #16a34a !important;
+    font-weight: 700 !important;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.printBtn,
+.downloadBtn,
+.smsBtn {
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.printBtn {
+    background: #334155;
+    color: white;
+}
+
+.downloadBtn {
+    background: var(--primary);
+    color: white;
+}
+
+.smsBtn {
+    background: #10b981;
+    color: white;
+}

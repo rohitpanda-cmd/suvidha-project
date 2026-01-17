@@ -7,12 +7,13 @@ import styles from "./layout.module.css";
 const menuItems = [
     { name: "Dashboard", path: "/admin", icon: "📊" },
     { name: "Complaints", path: "/admin/complaints", icon: "📋" },
+    { name: "New Connections", path: "/admin/connections", icon: "🔌" },
+    { name: "Bill Management", path: "/admin/billing", icon: "💰" },
     { name: "Kiosk Status", path: "/admin/kiosks", icon: "📟" },
     { name: "Citizen Records", path: "/admin/citizens", icon: "👥" },
     { name: "Performance", path: "/admin/performance", icon: "📈" },
     { name: "Reports", path: "/admin/reports", icon: "📥" },
     { name: "Audit Logs", path: "/admin/logs", icon: "🛡️" },
-    { name: "Settings", path: "/admin/settings", icon: "⚙️" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

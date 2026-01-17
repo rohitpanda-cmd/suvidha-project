@@ -1,19 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import styles from "./page.module.css";
-import Link from "next/link";
+import { LanguageCode, LoginTranslations, LoginTranslationStrings } from "@/types";
 
 export default function LoginPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <LoginContent />
+        </Suspense>
+    );
+}
+
+function LoginContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const lang = searchParams.get("lang") || "en";
+    const lang = (searchParams.get("lang") || "en") as LanguageCode;
 
     const [view, setView] = useState<"selection" | "form">("selection");
     const [aadhaar, setAadhaar] = useState("");
     const [loading, setLoading] = useState(false);
-    const [userType, setUserType] = useState<"user" | "admin">("user");
+    const [userType] = useState<"user" | "admin">("user");
     const [showLangModal, setShowLangModal] = useState(false);
 
     const languages = [
@@ -60,7 +68,7 @@ export default function LoginPage() {
         setShowLangModal(false);
     };
 
-    const translations: any = {
+    const translations: LoginTranslations = {
         en: {
             back: "Back", user: "User", admin: "Admin", title: "Login", subtitle: "Identify yourself to proceed",
             label: "Enter Aadhaar Number", verify: "Verify & Proceed", scan: "Scan Fingerprint",
@@ -102,7 +110,7 @@ export default function LoginPage() {
         as: { back: "পিছলৈ", user: "ব্যৱহাৰকাৰী", admin: "এডমিন", title: "লগইন", subtitle: "পৰিচয় দিয়ক", label: "আধাৰ নম্বৰ লিখক", verify: "যাচাই কৰক", scan: "ফিংগাৰপ্ৰিণ্ট স্কেন", alert: "সঠিক নম্বৰ লিখক", secure: "সুৰক্ষিত • স্বচ্ছ", encryption: "তথ্য সুৰক্ষিত।", step1: "1. নম্বৰ লিখক", step2: "2. যাচাই", step3: "3. সেৱা", numerals: ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"], selectRole: "আপুনি কোন?", userDesc: "মই সেৱা বাছনি কৰা এজন নাগৰিক", adminDesc: "মই কিয়স্ক পৰিচালনা কৰা এজন বিষয়া", langName: "ভাষা" }
     };
 
-    const t = translations[lang] || translations.en;
+    const t = (translations[lang] || translations.en) as LoginTranslationStrings;
     const currentLang = languages.find(l => l.code === lang) || languages[0];
 
     const formatAadhaar = (val: string) => {
@@ -208,8 +216,22 @@ export default function LoginPage() {
                         >
                             {loading ? "..." : t.verify}
                         </button>
-                        <button className={styles.secondaryBtn}>
-                            👆 {t.scan}
+                        <div className={styles.otherAuth}>
+                            <button className={styles.authBtn} onClick={() => alert("Simulating Camera for Fingerprint...")}>
+                                👆 {t.scan}
+                            </button>
+                            <button className={styles.authBtn} onClick={() => alert("Simulating Camera for QR Code...")}>
+                                📷 QR Scan
+                            </button>
+                            <button className={styles.authBtn} onClick={() => alert("Simulating Face Recognition...")}>
+                                😊 Face ID
+                            </button>
+                        </div>
+                        <button
+                            className={styles.mobileLink}
+                            onClick={() => alert("Switching to Mobile + OTP mode...")}
+                        >
+                            Login with Mobile Number Instead
                         </button>
                     </div>
                 </div>

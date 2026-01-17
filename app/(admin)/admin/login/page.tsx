@@ -105,7 +105,7 @@ export default function AdminLogin() {
                         <button onClick={handleVerify} className={styles.loginBtn}>Verify & Enter</button>
 
                         <p className={styles.resend}>
-                            Didn't receive the code? <span>Resend OTP</span>
+                            Didn&apos;t receive the code? <span>Resend OTP</span>
                         </p>
                         <button
                             onClick={() => setStep(1)}

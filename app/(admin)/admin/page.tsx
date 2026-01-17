@@ -3,17 +3,17 @@
 import styles from "./page.module.css";
 
 const stats = [
-    { title: "Active Kiosks", value: "124", sub: "98% Online", icon: "📟", color: "#0D67CA" },
-    { title: "Daily Complaints", value: "48", sub: "+12% from yesterday", icon: "📋", color: "#F47B20" },
-    { title: "Pending Fixes", value: "12", sub: "3 Critical", icon: "⚠️", color: "#E53935" },
-    { title: "Citizen Satisfaction", value: "4.8", sub: "Out of 5.0", icon: "⭐", color: "#65C466" },
+    { title: "Kiosks Online", value: "124/126", sub: "98.4% Health", icon: "⚡", color: "#0D67CA" },
+    { title: "Complaints Today", value: "32", sub: "12 Pending SLA", icon: "📋", color: "#F47B20" },
+    { title: "New Connections", value: "45", sub: "18 Awaiting Review", icon: "🔌", color: "#65C466" },
+    { title: "Revenue (Today)", value: "₹4.2L", sub: "+8.5% Week-on-Week", icon: "💰", color: "#9C27B0" },
 ];
 
-const departmentUsage = [
-    { name: "Electricity", value: 45, color: "#0D67CA" },
-    { name: "Gas Distribution", value: 25, color: "#F47B20" },
-    { name: "Municipal", value: 20, color: "#65C466" },
-    { name: "Land Records", value: 10, color: "#9C27B0" },
+const serviceFlow = [
+    { name: "Bill Payments", value: 65, color: "#0D67CA" },
+    { name: "New Connections", value: 20, color: "#65C466" },
+    { name: "Complaint Lodging", value: 10, color: "#F47B20" },
+    { name: "Subsidy Status", value: 5, color: "#9C27B0" },
 ];
 
 export default function AdminDashboard() {
@@ -21,8 +21,8 @@ export default function AdminDashboard() {
         <div className={styles.dashboard}>
             <header className={styles.pageHeader}>
                 <div>
-                    <h1>System Overview</h1>
-                    <p>Real-time analytics across all SUVIDHA touchpoints</p>
+                    <h1>Electricity Admin Control</h1>
+                    <p>Real-time monitoring of power services, kiosks, and citizen requests</p>
                 </div>
                 <div className={styles.headerActions}>
                     <button className={styles.refreshBtn}>🔄 Refresh Data</button>
@@ -51,16 +51,16 @@ export default function AdminDashboard() {
                 <div className={styles.chartCard}>
                     <h3>Service Utilization</h3>
                     <div className={styles.barChart}>
-                        {departmentUsage.map((dept, i) => (
+                        {serviceFlow.map((service, i) => (
                             <div key={i} className={styles.barRow}>
-                                <div className={styles.barLabel}>{dept.name}</div>
+                                <div className={styles.barLabel}>{service.name}</div>
                                 <div className={styles.barTrack}>
                                     <div
                                         className={styles.barFill}
-                                        style={{ width: `${dept.value}%`, background: dept.color }}
+                                        style={{ width: `${service.value}%`, background: service.color }}
                                     ></div>
                                 </div>
-                                <div className={styles.barValue}>{dept.value}%</div>
+                                <div className={styles.barValue}>{service.value}%</div>
                             </div>
                         ))}
                     </div>

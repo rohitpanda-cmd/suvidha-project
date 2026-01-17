@@ -184,4 +184,12 @@
     font-size: 1.5rem;
     color: var(--text-main);
     font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.cardDesc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
 }

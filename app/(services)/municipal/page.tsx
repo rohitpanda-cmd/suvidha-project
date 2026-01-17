@@ -1,19 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import styles from "./page.module.css";
+import { LanguageCode, GenericTranslations } from "@/types";
 
 export default function MunicipalPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <MunicipalContent />
+        </Suspense>
+    );
+}
+
+function MunicipalContent() {
     const searchParams = useSearchParams();
-    const lang = searchParams.get("lang") || "en";
+    const lang = (searchParams.get("lang") || "en") as LanguageCode;
     const defaultTab = searchParams.get("tab") || "menu";
     const [view, setView] = useState<string>(defaultTab);
 
     const [text, setText] = useState("");
 
-    const t: any = {
+    const t: GenericTranslations = {
         title: { en: "Municipal Corporation", hi: "नगर निगम", mr: "महानगरपालिका" },
         water: { en: "Water Tax", hi: "जल कर", mr: "पाणीपट्टी" },
         property: { en: "Property Tax", hi: "संपत्ति कर", mr: "मालमत्ता कर" },

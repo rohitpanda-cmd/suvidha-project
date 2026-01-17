@@ -120,6 +120,26 @@
     border-color: #2E7D32 !important;
 }
 
+.officerCell {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.slaBadge {
+    padding: 4px 8px;
+    background: #F1F5F9;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.overdue {
+    background: #FEF2F2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+}
+
 .assignBtn:hover {
     color: var(--primary);
     border-color: var(--primary) !important;

@@ -1,17 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import styles from "./page.module.css";
+import { LanguageCode, GenericTranslations } from "@/types";
+
+interface StatusStep {
+    label: string;
+    date: string;
+    done: boolean;
+}
+
+interface StatusData {
+    id: string;
+    date: string;
+    category: string;
+    steps: StatusStep[];
+    currentStatus: string;
+}
 
 export default function StatusPage() {
-    const searchParams = useSearchParams();
-    const lang = searchParams.get("lang") || "en";
-    const [pnr, setPnr] = useState("");
-    const [status, setStatus] = useState<any>(null);
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <StatusContent />
+        </Suspense>
+    );
+}
 
-    const t: any = {
+function StatusContent() {
+    const searchParams = useSearchParams();
+    const lang = (searchParams.get("lang") || "en") as LanguageCode;
+    const [pnr, setPnr] = useState("");
+    const [status, setStatus] = useState<StatusData | null>(null);
+
+    const t: GenericTranslations = {
         title: {
             en: "Complaint Status", hi: "शिकायत की स्थिति", mr: "तक्रार स्थिती",
             bn: "অভিযোগের স্থিতি", te: "ఫిర్యాదు స్థితి", ta: "புகார் நிலை",
@@ -106,7 +129,7 @@ export default function StatusPage() {
 
                         {/* Railway Style Timeline */}
                         <div className={styles.timeline}>
-                            {status.steps.map((step: any, index: number) => (
+                            {status.steps.map((step: StatusStep, index: number) => (
                                 <div key={index} className={`${styles.step} ${step.done ? styles.stepDone : ''}`}>
                                     <div className={styles.circle}></div>
                                     <div className={styles.stepLabel}>{step.label}</div>

@@ -1,125 +1,103 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import styles from "./page.module.css";
+import { LanguageCode } from "@/types";
 
-export default function ElectricityPage() {
+export default function ElectricityDashboard() {
+    return (
+        <Suspense fallback={<div>Loading Electricity Services...</div>}>
+            <DashboardContent />
+        </Suspense>
+    );
+}
+
+function DashboardContent() {
+    const router = useRouter();
     const searchParams = useSearchParams();
-    const lang = searchParams.get("lang") || "en";
-    const [view, setView] = useState<"menu" | "pay" | "complaint">("menu");
-    const [consumerId, setConsumerId] = useState("");
+    const lang = (searchParams.get("lang") || "en") as LanguageCode;
+    const user = searchParams.get("user") || "User";
 
-    const t: any = {
-        title: {
-            en: "Electricity Department", hi: "विद्युत विभाग", mr: "वीज विभाग",
-            bn: "বিদ্যুৎ বিভাগ", te: "విద్యుత్ శాఖ", ta: "மின்சாரத் துறை",
-            gu: "વીજળી વિભાગ", kn: "ವಿದ್ಯುತ್ ಇಲಾಖೆ", ml: "വൈദ്യുതി വകുപ്പ്",
-            pa: "ਬਿਜਲੀ ਵਿਭਾਗ", or: "ବିଦ୍ୟୁତ୍ ବିଭାଗ", as: "বিদ্যুৎ বিভাগ"
+    const translations: any = {
+        en: {
+            title: "Electricity Department Services",
+            welcome: "Welcome",
+            back: "Back to Dashboard",
+            services: [
+                { id: "pay", title: "Pay Electricity Bill", icon: "💳", desc: "Pay your current bill instantly", link: "/electricity/pay" },
+                { id: "complaint", title: "Lodge Complaint", icon: "⚠️", desc: "Report electricity issues", link: "/electricity/complaint" },
+                { id: "track", title: "Track Complaint", icon: "📋", desc: "Check complaint status", link: "/electricity/track" },
+                { id: "connection", title: "New Connection", icon: "🔌", desc: "Apply for new electricity connection", link: "/electricity/connection" },
+                { id: "history", title: "Bill History", icon: "📜", desc: "View past bills & payments", link: "/electricity/history" },
+                { id: "receipt", title: "Download Receipt", icon: "📄", desc: "Get payment receipts", link: "/electricity/receipt" },
+            ]
         },
-        menu: {
-            pay: {
-                en: "Pay Electricity Bill", hi: "बिजली बिल भुगतान", mr: "वीज बिल भरा",
-                bn: "বিদ্যুৎ বিল পরিশোধ", te: "విద్యుత్ బిల్లు చెల్లించండి", ta: "மின்சாரக் கட்டணம்",
-                gu: "વીજળી બિલ ચૂકવો", kn: "ವಿದ್ಯುತ್ ಬಿಲ್ ಪಾವತಿಸಿ", ml: "വൈദ്യുതി ബിൽ",
-                pa: "ਬਿਜਲੀ ਬਿੱਲ ਦਾ ਭੁਗਤਾਨ", or: "ବିଦ୍ୟୁତ୍ ବିଲ୍ ପୈଠ", as: "বিদ্যুৎ বিল পৰিশোধ"
-            },
-            complaint: {
-                en: "Lodge Complaint", hi: "शिकायत दर्ज करें", mr: "तक्रार नोंदवा",
-                bn: "অভিযোগ জানান", te: "ఫిర్యాదు చేయండి", ta: "புகார் அளிக்கவும்",
-                gu: "ફરિયાદ કરો", kn: "ದೂರು ನೀಡಿ", ml: "പരാതി നൽകുക",
-                pa: "ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰੋ", or: "ଅଭିଯୋଗ କରନ୍ତୁ", as: "অভিযোগ দাখিল কৰক"
-            },
-            new: {
-                en: "New Connection", hi: "नया कनेक्शन", mr: "नवीन कनेक्शन",
-                bn: "নতুন সংযোগ", te: "కొత్త కనెక్షన్", ta: "புதிய இணைப்பு",
-                gu: "નવું જોડાણ", kn: "ಹೊಸ ಸಂಪರ್ಕ", ml: "പുതിയ കണക്ഷൻ",
-                pa: "ਨਵਾਂ ਕੁਨੈਕਸ਼ਨ", or: "ନୂତନ ସଂଯୋଗ", as: "নতুন সংযোগ"
-            },
+        hi: {
+            title: "बिजली विभाग सेवाएं",
+            welcome: "स्वागत है",
+            back: "डैशबोर्ड पर वापस जाएं",
+            services: [
+                { id: "pay", title: "बिजली बिल भुगतान", icon: "💳", desc: "अपना वर्तमान बिल तुरंत भुगतान करें", link: "/electricity/pay" },
+                { id: "complaint", title: "शिकायत दर्ज करें", icon: "⚠️", desc: "बिजली की समस्याओं की रिपोर्ट करें", link: "/electricity/complaint" },
+                { id: "track", title: "शिकायत ट्रैक करें", icon: "📋", desc: "शिकायत की स्थिति जांचें", link: "/electricity/track" },
+                { id: "connection", title: "नया कनेक्शन", icon: "🔌", desc: "नए बिजली कनेक्शन के लिए आवेदन करें", link: "/electricity/connection" },
+                { id: "history", title: "बिल इतिहास", icon: "📜", desc: "पिछले बिल और भुगतान देखें", link: "/electricity/history" },
+                { id: "receipt", title: "रसीद डाउनलोड करें", icon: "📄", desc: "भुगतान रसीदें प्राप्त करें", link: "/electricity/receipt" },
+            ]
         },
-        pay: {
-            label: {
-                en: "Enter Consumer Number", hi: "उपभोक्ता संख्या दर्ज करें", mr: "ग्राहक क्रमांक प्रविष्ट करा",
-                bn: "গ্রাহক নম্বর লিখুন", te: "వినియోగదారు సంఖ్య", ta: "நுகர்வோர் எண்",
-                gu: "ગ્રાહક નંબર", kn: "ಗ್ರಾಹಕ ಸಂಖ್ಯೆ", ml: "ഉപഭോക്തൃ നമ്പർ",
-                pa: "ਖਪਤਕਾਰ ਨੰਬਰ", or: "ଗ୍ରାହକ ସଂଖ୍ୟା", as: "গ্ৰাহক নম্বৰ"
-            },
-            payNow: {
-                en: "Pay Now", hi: "अभी भुगतान करें", mr: "आता पैसे द्या",
-                bn: "এখন প্রদান করুন", te: "ఇప్పుడే చెల్లించండి", ta: "இப்போது",
-                gu: "ચૂકવણી કરો", kn: "ಈಗ ಪಾವತಿಸಿ", ml: "ഇപ്പോൾ പണമടയ്ക്കുക",
-                pa: "ਹੁਣੇ ਭੁਗਤਾਨ ਕਰੋ", or: "ବର୍ତ୍ତମାନ ପୈଠ କରନ୍ତୁ", as: "এতিয়া পৰিশোধ কৰক"
-            },
-            amount: {
-                en: "Bill Amount", hi: "बिल राशि", mr: "बिल रक्कम",
-                bn: "বিলের পরিমাণ", te: "బిల్లు మొత్తం", ta: "பில் தொகை",
-                gu: "બિલ રકમ", kn: "ಬಿಲ್ ಮೊತ್ತ", ml: "ബിൽ തുക",
-                pa: "ਬਿੱਲ ਦੀ ਰਕਮ", or: "ବିଲ୍ ପରିମାଣ", as: "বিলৰ পৰিমাণ"
-            },
-            success: { en: "Payment Successful!", hi: "भुगतान सफल!", mr: "पैसे दिले!" }
+        mr: {
+            title: "वीज विभाग सेवा",
+            welcome: "स्वागत आहे",
+            back: "डॅशबोर्डवर परत जा",
+            services: [
+                { id: "pay", title: "वीज बिल भरा", icon: "💳", desc: "तुमचे सध्याचे बिल त्वरित भरा", link: "/electricity/pay" },
+                { id: "complaint", title: "तक्रार नोंदवा", icon: "⚠️", desc: "वीज समस्यांची तक्रार करा", link: "/electricity/complaint" },
+                { id: "track", title: "तक्रार ट्रॅक करा", icon: "📋", desc: "तक्रारीची स्थिती तपासा", link: "/electricity/track" },
+                { id: "connection", title: "नवीन कनेक्शन", icon: "🔌", desc: "नवीन वीज कनेक्शनसाठी अर्ज करा", link: "/electricity/connection" },
+                { id: "history", title: "बिल इतिहास", icon: "📜", desc: "मागील बिले आणि पेमेंट पहा", link: "/electricity/history" },
+                { id: "receipt", title: "पावती डाउनलोड करा", icon: "📄", desc: "पेमेंट पावत्या मिळवा", link: "/electricity/receipt" },
+            ]
         }
     };
 
-    const currentLang = t.title[lang] ? lang : "en";
+    const t = translations[lang] || translations.en;
 
-    const handlePay = () => {
-        alert(t.pay.success[currentLang]);
-        setView("menu");
+    const handleServiceClick = (link: string) => {
+        router.push(`${link}?lang=${lang}`);
     };
 
     return (
         <div className={styles.container}>
             <header className={styles.header}>
-                <Link href={`/dashboard?lang=${lang}`} className={styles.backBtn}>← Back</Link>
-                <h1>{t.title[currentLang]} ⚡</h1>
+                <button onClick={() => router.push(`/dashboard?lang=${lang}`)} className={styles.backBtn}>
+                    ← {t.back}
+                </button>
+                <h1>{t.title} ⚡</h1>
+                <div className={styles.userBadge}>
+                    {t.welcome}, {user}
+                </div>
             </header>
 
             <main className={styles.main}>
-                {view === "menu" && (
-                    <div className={styles.grid}>
-                        <div className={styles.card} onClick={() => setView("pay")}>
-                            <div className={styles.icon}>💸</div>
-                            <h3>{t.menu.pay[currentLang]}</h3>
+                <div className={styles.grid}>
+                    {t.services.map((service: any) => (
+                        <div
+                            key={service.id}
+                            className={styles.card}
+                            onClick={() => handleServiceClick(service.link)}
+                        >
+                            <div className={styles.icon}>{service.icon}</div>
+                            <h3>{service.title}</h3>
+                            <p>{service.desc}</p>
                         </div>
-                        <div className={styles.card} onClick={() => alert("Redirecting to Complaint Module...")}>
-                            <div className={styles.icon}>⚠️</div>
-                            <h3>{t.menu.complaint[currentLang]}</h3>
-                        </div>
-                        <div className={styles.card}>
-                            <div className={styles.icon}>🔌</div>
-                            <h3>{t.menu.new[currentLang]}</h3>
-                        </div>
-                    </div>
-                )}
-
-                {view === "pay" && (
-                    <div className={styles.formContainer}>
-                        <h2>{t.menu.pay[currentLang]}</h2>
-                        <div className={styles.inputGroup}>
-                            <label>{t.pay.label[currentLang]}</label>
-                            <input
-                                type="text"
-                                value={consumerId}
-                                onChange={(e) => setConsumerId(e.target.value)}
-                                placeholder="10-digit Consumer ID"
-                                className={styles.input}
-                            />
-                        </div>
-
-                        {consumerId.length > 5 && (
-                            <div className={styles.billPreview}>
-                                <p>{t.pay.amount[currentLang]}: <strong>₹ 1,240.00</strong></p>
-                                <p>Due Date: 25th Jan 2026</p>
-                            </div>
-                        )}
-
-                        <button className={styles.primaryBtn} onClick={handlePay}>
-                            {t.pay.payNow[currentLang]}
-                        </button>
-                    </div>
-                )}
+                    ))}
+                </div>
             </main>
+
+            <footer className={styles.footer}>
+                Smart Urban Digital Helpdesk Assistant • Electricity Department
+            </footer>
         </div>
     );
 }

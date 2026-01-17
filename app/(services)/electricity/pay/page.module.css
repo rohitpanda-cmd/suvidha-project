@@ -1,0 +1,187 @@
+.container {
+    min-height: 100vh;
+    background: #f4f7fa;
+    padding: 40px 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.main {
+    width: 100%;
+    max-width: 800px;
+}
+
+.header {
+    margin-bottom: 40px;
+    text-align: center;
+    position: relative;
+}
+
+.backBtn {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.billCard,
+.paymentCard,
+.processingCard,
+.successCard {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--shadow-md);
+}
+
+.consumerInfo {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.consumerInfo p {
+    margin: 8px 0;
+    font-size: 1.1rem;
+    color: #444;
+}
+
+.billDetails {
+    background: linear-gradient(135deg, #0D67CA 0%, #0952A5 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+}
+
+.amountRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.amount {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.proceedBtn,
+.payNowBtn {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    padding: 20px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.methodGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.methodBtn {
+    background: #f1f5f9;
+    border: 2px solid #e2e8f0;
+    padding: 25px 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.methodBtn.selected {
+    background: #EBF5FF;
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.processingCard {
+    text-align: center;
+    padding: 60px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.successCard {
+    text-align: center;
+}
+
+.successIcon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+}
+
+.idBox {
+    background: #EBF5FF;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.idBox strong {
+    font-size: 2rem;
+    color: var(--primary);
+    letter-spacing: 2px;
+}
+
+.actions {
+    display: flex;
+    gap: 20px;
+}
+
+.printBtn {
+    flex: 2;
+    background: #334155;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.backBtn2 {
+    flex: 1;
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}

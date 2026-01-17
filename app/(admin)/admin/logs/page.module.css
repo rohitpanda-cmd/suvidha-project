@@ -1,0 +1,115 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    color: var(--primary);
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+}
+
+.searchInput {
+    padding: 10px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    width: 300px;
+}
+
+.exportBtn {
+    padding: 10px 20px;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tableCard {
+    background: white;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th {
+    background: #F8FAFC;
+    padding: 16px 20px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--border);
+}
+
+.table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.95rem;
+}
+
+.idCell {
+    font-weight: 700;
+    color: var(--primary);
+    font-family: monospace;
+}
+
+.adminCell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.actionCell {
+    color: var(--text);
+}
+
+.timeCell {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.ipCell {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.securityAlert {
+    background: #F0F9FF;
+    border: 1px solid #BAE6FD;
+    padding: 16px 24px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #0369A1;
+}
+
+.alertIcon {
+    font-size: 1.5rem;
+}
+
+.securityAlert p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+}

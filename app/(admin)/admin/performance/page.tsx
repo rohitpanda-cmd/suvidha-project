@@ -3,9 +3,9 @@
 import styles from "./page.module.css";
 
 const officers = [
-    { name: "Officer Sharma", dept: "Electricity", resolved: 124, avgTime: "4.2h", rating: 4.8 },
-    { name: "Officer Gupta", dept: "Water", resolved: 98, avgTime: "5.1h", rating: 4.5 },
-    { name: "Officer Verma", dept: "Gas", resolved: 112, avgTime: "3.8h", rating: 4.9 },
+    { name: "Officer Sharma", dept: "Sub-Division A", resolved: 124, avgTime: "4.2h", rating: 4.8 },
+    { name: "Officer Gupta", dept: "Sub-Division B", resolved: 98, avgTime: "5.1h", rating: 4.5 },
+    { name: "Officer Verma", dept: "Maintenance", resolved: 112, avgTime: "3.8h", rating: 4.9 },
 ];
 
 export default function PerformanceTracking() {
